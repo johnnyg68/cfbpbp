@@ -35,4 +35,6 @@ group by
 	player.playerid,
 	team.teamid
     ) as t
+order by
+	t.`INT` desc
 limit 0,100
