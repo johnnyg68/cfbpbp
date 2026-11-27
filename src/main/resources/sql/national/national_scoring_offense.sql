@@ -6,7 +6,7 @@ SELECT
     @row:=@row + 1 AS '#',
     t.NAME as Team,
     t.TEAMID as TeamId,
-    IFNULL(t.APRANK, "NR") as 'AP Rank',
+    IFNULL(t.APRANK, "NR") as 'AP Ranking',
     (select 
 		concat(
 			count(CAST(case when game.winnerteamid = team.teamid then 1 end as CHAR)), 

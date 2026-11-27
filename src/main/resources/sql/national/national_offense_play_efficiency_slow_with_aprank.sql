@@ -6,7 +6,7 @@ select
 	@row:=@row + 1 AS '#',
     x.Team as Team,
     x.TeamId as TeamId,
-    IFNULL(x.ap_ranking, "NR") as "AP ranking",
+    IFNULL(x.ap_ranking, "NR") as "AP Ranking",
     x.Record,
     x.Plays,
     x.SuccessfulPlays as 'Successful Plays',
