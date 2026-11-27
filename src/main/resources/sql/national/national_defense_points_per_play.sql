@@ -4,7 +4,7 @@ SELECT
    row_number() over (order by t.PointsPerPlay asc) as '#',
     t.name AS 'Team',
     t.teamid as 'TeamId',
-    IFNULL(t.ranking, "NR") as "AP ranking",
+    IFNULL(t.ranking, "NR") as "AP Ranking",
     (select 
 		concat(
 			count(CAST(case when game.winnerteamid = team.teamid then 1 end as CHAR)), 

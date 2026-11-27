@@ -5,7 +5,7 @@ SELECT
     row_number() over (order by t.avg desc) as '#',
     t.name as Team,
     t.teamid as TeamId,
-    IFNULL(t.APranking, "NR") as "AP ranking",
+    IFNULL(t.APranking, "NR") as "AP Ranking",
     (select 
 		concat(
 			count(CAST(case when game.winnerteamid = team.teamid then 1 end as CHAR)), 
