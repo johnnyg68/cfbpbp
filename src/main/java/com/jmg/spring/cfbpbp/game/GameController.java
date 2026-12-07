@@ -40,14 +40,12 @@ public class GameController {
 	}
 
 	@GetMapping("/year/{year}/week/{week}")
-	public String showScheduleYearWeek(@PathVariable String year, @PathVariable String week, Model model)
-			throws IOException {
+	public String showScheduleYearWeek(@PathVariable String year, @PathVariable String week, Model model) throws IOException {
 		String scheduleYearWeekMap = games.getScheduleYearWeekMap();
 		return showScheduleYearWeek(year, week, scheduleYearWeekMap, model);
 	}
 
-	private String showScheduleYearWeek(String year, String week, String scheduleYearWeekMap, Model model)
-			throws IOException {
+	private String showScheduleYearWeek(String year, String week, String scheduleYearWeekMap, Model model) throws IOException {
 		String schedule = games.getGamesSchedule(year, week);
 		model.addAttribute("schedule", schedule);
 		model.addAttribute("conferences", games.getConferences());
