@@ -3,6 +3,8 @@ package com.jmg.spring.cfbpbp.game;
 import java.io.IOException;
 import java.util.Map;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,6 +16,7 @@ import com.jmg.spring.cfbpbp.team.TeamRepository;
 @Controller
 @RequestMapping(value = { "/games", "/schedule" })
 public class GameController {
+	private final ObjectMapper objectMapper = new ObjectMapper();
 	private final GameRepository games;
 	private final GamePlayerRepository players;
 	private final TeamRepository teams;
@@ -70,6 +73,15 @@ public class GameController {
 	public String showBoxscore(@PathVariable("gameid") String gameId, Model model) throws IOException {
 		String gameHeader = games.getGameBoxscoreHeader(gameId);
 		model.addAttribute("gameHeader", gameHeader);
+		JsonNode game = objectMapper.readTree(gameHeader).get(0);
+		if (game == null) {
+			throw new IOException("No game header found for game " + gameId);
+		}
+		String visitor = getTeamDisplayName(game, "VisitorTeamName", "VisitorTeamMascot");
+		String home = getTeamDisplayName(game, "HomeTeamName", "HomeTeamMascot");
+		String year = getRequiredText(game, "Year");
+		model.addAttribute("metaDescription", visitor + " vs. " + home + " " + year
+				+ " college football box score, including final score, team and player stats, and play-by-play.");
 
 		String dataJson = games.getGameBoxscore(gameId);
 		model.addAttribute("dataJson", dataJson);
@@ -131,6 +143,21 @@ public class GameController {
 		model.addAttribute("playerPunting", playerPunting);
 
 		return "boxscore";
+	}
+
+	private String getTeamDisplayName(JsonNode game, String nameField, String mascotField) throws IOException {
+		String name = getRequiredText(game, nameField);
+		JsonNode mascotNode = game.get(mascotField);
+		String mascot = mascotNode == null || mascotNode.isNull() ? "" : mascotNode.asText().trim();
+		return mascot.isEmpty() ? name : name + " " + mascot;
+	}
+
+	private String getRequiredText(JsonNode game, String field) throws IOException {
+		JsonNode value = game.get(field);
+		if (value == null || value.isNull() || value.asText().isBlank()) {
+			throw new IOException("Missing " + field + " in game header");
+		}
+		return value.asText();
 	}
 
 	// Game Preview
