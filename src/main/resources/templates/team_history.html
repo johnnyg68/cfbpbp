@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CFB Geek college football teams</title>
-<meta name="description" content="College Football Data Teams History">
+<title th:text="${title}"></title>
+<meta name="description" 
+	th:attr="content=${metaDescription}">
+
 <meta name="author" content="John Gilliam">
 <link href="/css/navbar.css" rel="stylesheet">
 
@@ -69,7 +71,7 @@ h1 {
 h3 {
 	font-size: 16px;
 	font-weight: 700;
-	color: var(--brand-navy);
+	color: var(--text);
 	margin: 0 0 10px;
 }
 
@@ -646,7 +648,9 @@ function setTableHeaderColor() {
 	if(teamColor == "") {
 		return;
 	}
-	$("table th").css({"background-color": teamColor});
+	//$("table th").css({"background-color": teamColor});
+	
+	document.documentElement.style.setProperty('--brand-navy', teamColor);
 }
 
 function setYearLinks() {

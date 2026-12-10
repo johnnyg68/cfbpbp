@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title th:text="${year + ' ' + teamName + ' ' + teamMascot + ' Football — Record, Schedule and Stats | CFB Geek'}">CFB Geek college football team data</title>
+<title th:text="${year + ' ' + teamName + ' ' + teamMascot + ' Football — Record, Schedule and Stats | CFB Geek'}"></title>
 <meta name="description" 
 	th:attr="content=${year + ' ' + teamName + ' ' + teamMascot + ' football statistics, schedule, scores, game results, player stats, and offensive and defensive analytics. Explore the season on CFB Geek.'}">
 <meta name="author" content="John Gilliam">
@@ -411,11 +411,13 @@ function setTableHeaderColor() {
 		return;
 	}
 
-	let tableHeaders = document.getElementsByTagName("th");
-	for(let i=0; i<tableHeaders.length; i++) {
-		let tableHeader = tableHeaders[i];
-		tableHeader.style.backgroundColor = teamColor;
-	}
+// 	let tableHeaders = document.getElementsByTagName("th");
+// 	for(let i=0; i<tableHeaders.length; i++) {
+// 		let tableHeader = tableHeaders[i];
+// 		tableHeader.style.backgroundColor = teamColor;
+// 	}
+
+	document.documentElement.style.setProperty('--brand-navy', teamColor);
 
 	//tabs - Schedule is active by default
 	document.getElementById("scheduleTab").style.backgroundColor = teamColor;

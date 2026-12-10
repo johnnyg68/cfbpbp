@@ -8,11 +8,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jmg.spring.cfbpbp.recruiting.RecruitingRepository;
 
 @Controller
 @RequestMapping("/teams")
 public class TeamController {
+	private final ObjectMapper objectMapper = new ObjectMapper();
+	
 	private final TeamRepository teams;
 	private RecruitingRepository recs;
 
@@ -40,7 +44,7 @@ public class TeamController {
 		model.addAttribute("teamYearRecord", teamYearMetadata.getJson());
 		model.addAttribute("teamName", teamYearMetadata.getName());
 		model.addAttribute("teamMascot", teamYearMetadata.getMascot());
-		model.addAttribute("year", teamYearMetadata.getYear());
+		model.addAttribute("year", year);
 
 		String scheduleResults = teams.getTeamGameResults(teamId, year);
 		model.addAttribute("scheduleResults", scheduleResults);
@@ -123,6 +127,15 @@ public class TeamController {
 
 		String metadata = teams.getTeamMetaData(teamId);
 		model.addAttribute("metadata", metadata);
+		
+		//SEO metadata
+		JsonNode metaRoot = objectMapper.readTree(metadata);
+		String teamName = metaRoot.path(0).path("name").asText();
+		String teamMascot = metaRoot.path(0).path("mascot").asText();
+		String metaDescription = teamName + " " + teamMascot + " college football history including rankings, records, bowls and player statistics. Explore the history on CFB Geek";
+		model.addAttribute("metaDescription", metaDescription);
+		
+		model.addAttribute("title", teamName + " " + teamMascot + " historical college football data");
 
 		String rankings = teams.getTeamRankings(teamId);
 		model.addAttribute("rankings", rankings);
