@@ -14,7 +14,7 @@ from playergamestat as pgs
 	join player on player.playerid = pgs.playerid and player.teamid = pgs.teamid
 where 
 	game.gameid = ? and
-	pgs.puntreturns > 0
+	(pgs.puntreturns > 0 or pgs.puntreturntds > 0)
 group by 
 	player.playername, 
 	player.playerid,

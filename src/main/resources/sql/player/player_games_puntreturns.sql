@@ -42,7 +42,7 @@ join player on player.playerid = pgs.playerid and player.teamid = pgs.teamid
 where
 	player.playerid = ? and 
     -- game.year = 2016 and
-	pgs.puntreturns > 0
+	(pgs.puntreturns > 0 or pgs.puntreturntds > 0)
 group by 
 	game.year,
 	game.date,
