@@ -14,7 +14,7 @@ from playergamestat as pgs
 where 
 	team.teamid = :teamid and
 	game.year = :year and
-	pgs.puntreturns > 0
+	(pgs.puntreturns > 0 or pgs.puntreturntds > 0)
 group by 
 	player.playername, 
 	player.playerid
