@@ -198,6 +198,14 @@ table tr:hover {
 	display: table-row;
 }
 
+.recruit-toggle {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	vertical-align: middle;
+}
+
 /* small expand/collapse (plus/minus) icons in the vs-opponent table */
 img {
 	margin-right: 10px;
@@ -606,31 +614,90 @@ function setRecruiting() {
 	let teamJson = JSON.parse(teamRecruiting);
 	let playerJson = JSON.parse(playerRecruiting);
 
-	let html = "<br/><table>";
+	let html = "<br/><table id='recruitingTable'><thead>";
 
-	//set team header
+	// Render one header for the year-summary columns.
 	const teamColumnsToExclude = ["TeamId", "Team"];
 	let teamHeader = getTableHeader(teamJson[0], teamColumnsToExclude, null);
+	html += teamHeader + "</thead><tbody>";
 
-	//set player header
-	const playerColumnsToExclude = ["Year"];
+	// Recruit details have different columns, so render them in a nested table.
+	const playerColumnsToExclude = ["Year", "AthleteId"];
 	let playerHeader = getTableHeader(playerJson[0], playerColumnsToExclude, null);
+	const summaryColumnCount = Object.keys(teamJson[0])
+		.filter(column => !teamColumnsToExclude.includes(column)).length;
 
-	for(let i=0; i<teamJson.length; i++) {
-		let teamYearRow = teamJson[i];
-		html += teamHeader;
-		html += getTableRow(teamYearRow, teamColumnsToExclude, "");
-		html += playerHeader;
+	for (let i = 0; i < teamJson.length; i++) {
+		const teamYearRow = teamJson[i];
+		const year = String(teamYearRow.Year);
+		const yearPlayers = playerJson.filter(
+			player => String(player.Year) === year
+		);
 
-		for(let j=0; j<playerJson.length; j++) {
-			let playerRow = playerJson[j];
-			if(playerRow.Year == teamYearRow.Year) {
-				html += getTableRow(playerRow, playerColumnsToExclude, "");
+		let summaryRow = getTableRow(teamYearRow, teamColumnsToExclude, "");
+		if (yearPlayers.length > 0) {
+			summaryRow = summaryRow
+				.replace("<tr>", `<tr class="parent recruit-year" data-year="${year}">`)
+				.replace(
+					"<td>",
+					`<td><button type="button" class="recruit-toggle"
+						aria-expanded="false" aria-label="Show ${year} recruits">
+						<img src="/images/plus.png" alt="" aria-hidden="true">
+					</button> `
+				);
+		}
+		html += summaryRow;
+
+		if (yearPlayers.length > 0) {
+			let recruitRows = playerHeader;
+			for (const playerRow of yearPlayers) {
+				const playerLinks = {};
+				const athleteId = playerRow.AthleteId;
+				const normalizedAthleteId = athleteId == null ? "" : String(athleteId).trim();
+				if (normalizedAthleteId !== "" && normalizedAthleteId.toLowerCase() !== "null") {
+					playerLinks.Name = `<a href='/players/player/${normalizedAthleteId}'>${playerRow.Name}</a>`;
+				} else {
+					playerLinks.Name = playerRow.Name;
+				}
+
+				recruitRows += getTableRow(playerRow, playerColumnsToExclude, playerLinks);
 			}
+			html += `<tr class="child recruit-child" data-year="${year}">
+				<td colspan="${summaryColumnCount}">
+					<table>${recruitRows}</table>
+				</td>
+			</tr>`;
 		}
 	}
-	html += "</table><br/>";
+
+	html += "</tbody></table><br/>";
 	document.getElementById("recruitingTableDiv").innerHTML = html;
+
+	const table = document.getElementById("recruitingTable");
+	table.addEventListener("click", event => {
+		const toggle = event.target.closest(".recruit-toggle");
+		if (!toggle) {
+			return;
+		}
+
+		const year = toggle.closest("tr").dataset.year;
+		const expanded = toggle.getAttribute("aria-expanded") === "true";
+
+		table.querySelectorAll(".recruit-child").forEach(row => {
+			if (row.dataset.year === year) {
+				row.classList.toggle("child", expanded);
+			}
+		});
+
+		toggle.setAttribute("aria-expanded", String(!expanded));
+		toggle.querySelector("img").src = expanded
+			? "/images/plus.png"
+			: "/images/minus.png";
+		toggle.setAttribute(
+			"aria-label",
+			`${expanded ? "Show" : "Hide"} ${year} recruits`
+		);
+	});
 }
 
 function isValidData(data) {
