@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title th:text="${title}">CFB Geek college football stats</title>
-<meta name="description" content="College Football Data stats">
+<meta name="description" content="College Football Data stats and analytics for teams, players, and games on CFB Geek.">
 <meta name="author" content="John Gilliam">
 
 <link href="/css/navbar.css" rel="stylesheet">
@@ -305,6 +305,7 @@ function sortByKey(array, key, dir) {
 }
 
 function setYearOptions() {
+	// get max and min year from /static/js/yearChoices.js
 	let maxYear = getMaxYear();
 	let minYear = getMinYear();
 	let yearOptions = "";
