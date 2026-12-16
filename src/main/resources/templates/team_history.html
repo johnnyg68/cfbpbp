@@ -63,7 +63,7 @@ a:hover {
 
 h1 {
 	font-size: clamp(20px, 3vw, 26px);
-	margin: 0 0 4px;
+	margin: 0 0 12px;
 }
 
 h3 {
@@ -368,7 +368,8 @@ function setTeamDetails() {
 	let html = "";
 
 	html += "<h1>" + teamName + " " + mascot + "</h1>" ;
-	html += `<img src='https://a.espncdn.com/i/teamlogos/ncaa/500/${teamId}.png' alt='${teamName}' height='125' width='125' id='bannerImg'>`;
+	//height='125' width='125' 
+	html += `<img src='https://a.espncdn.com/i/teamlogos/ncaa/500/${teamId}.png' alt='${teamName}' id='bannerImg'>`;
 
 	document.getElementById('teamDetails').innerHTML = html;
 	document.title = teamName + " History";

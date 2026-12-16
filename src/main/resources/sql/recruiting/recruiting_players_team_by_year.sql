@@ -7,9 +7,10 @@ SELECT distinct
     stars as Stars, 
     rating as Rating, 
     CASE
-        WHEN athleteid IS NULL OR LOWER(TRIM(CAST(athleteid AS CHAR))) = 'null' THEN ''
+        WHEN pgs.playerid IS null THEN ''
         ELSE athleteid
     END as AthleteId
-FROM recruitingplayer as rp
-where committedtoteamid = :committedtoteamid
-order by year desc, rating desc;
+FROM recruitingplayer r
+LEFT JOIN playergamestat pgs ON r.athleteid = pgs.playerid
+WHERE r.committedtoteamid = :committedtoteamid
+ORDER BY r.year DESC, r.rating DESC;
