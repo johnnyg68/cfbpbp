@@ -490,14 +490,23 @@ function setVsOpponentTable() {
 	html += "</table><br/>";
 	document.getElementById('vsOpponentTableDiv').innerHTML = html;
 
-	//event handler for expand/collapse rows
-	$("#vsOpponent").on("click", "img", function(e) {
-	    e.preventDefault();
-	    $(this).closest("tr").nextUntil(".parent").toggleClass("child");
+	const table = document.getElementById("vsOpponent");
+	table.addEventListener("click", event => {
+		const image = event.target.closest("img");
+		if (!image || !table.contains(image)) {
+			return;
+		}
 
-	    let src = $(this).attr('src');
-	    let newsrc = (src == '/images/plus.png') ? '/images/minus.png' : '/images/plus.png';
-	    $(this).attr('src', newsrc );
+		event.preventDefault();
+		const parentRow = image.closest("tr");
+		let row = parentRow.nextElementSibling;
+		while (row && !row.classList.contains("parent")) {
+			row.classList.toggle("child");
+			row = row.nextElementSibling;
+		}
+
+		const isExpanded = image.getAttribute("src") === "/images/plus.png";
+		image.setAttribute("src", isExpanded ? "/images/minus.png" : "/images/plus.png");
 	});
 }
 
@@ -718,8 +727,6 @@ function setTableHeaderColor() {
 	if(teamColor == "") {
 		return;
 	}
-	//$("table th").css({"background-color": teamColor});
-	
 	document.documentElement.style.setProperty('--brand-navy', teamColor);
 }
 
@@ -764,19 +771,23 @@ function sortByKey(array, key, sortOrder) {
 }
 
 function makeTableSortable(table, json, sortOrder) {
+	const tableElement = document.getElementById(table);
+	tableElement.addEventListener("click", event => {
+		const header = event.target.closest("th");
+		if (!header || !tableElement.contains(header)) {
+			return;
+		}
 
-	$(`#${table}`).on("click", "th", function(event) {
-		let col = $(this).text();
+		const column = header.textContent;
+		tableElement.querySelectorAll("th").forEach(tableHeader => {
+			tableHeader.style.backgroundColor = teamColor;
+			tableHeader.style.color = "white";
+		});
 
-	    //reset the table header background and text colors
-	    $(`#${table} th`).css("background-color", teamColor);
-	    $(`#${table} th`).css("color", "white");
+		header.style.backgroundColor = "#ffcb05";
+		header.style.color = "#00274c";
 
- 	    //change the selected header's background and text colors
-	    $(this).css("background-color","#ffcb05"); // maize
-	    $(this).css("color", "#00274c"); // blue
-
-	  	sortTable(table, col, json, sortOrder);
+		sortTable(table, column, json, sortOrder);
 	});
 }
 
@@ -791,8 +802,6 @@ document.getElementById("receivingTab").click();
 document.getElementById("recruitingTab").click();
 
 </script>
-
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 
 <script type="text/javascript" th:src="@{/js/navbar.js}"></script>
 <script type="text/javascript" th:src="@{/js/table.js}"></script>

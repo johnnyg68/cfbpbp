@@ -235,14 +235,13 @@ let sortOrder = /*[[${sortOrder}]]*/ null;
 let columnsToExclude = ["Year", "TeamId", "PlayerId", "GameId", "HomeTeamId", "VisitorTeamId", "WinnerId", "LoserId"];
 
 function setTableHeader() {
-	$('#statTable thead').append(getTableHeaderSortableExt(json[0], columnsToExclude));
-	$('#statTable thead').append('</tr>');
+	document.querySelector("#statTable thead").innerHTML =
+		getTableHeaderSortableExt(json[0], columnsToExclude);
 }
 
 function setTableBody() {
 	let teamLink = "";
-
-	$('#statTable tbody').empty();
+	let html = "";
 	for(let i=0; i<json.length; i++) {
 		let row = json[i];
 
@@ -264,30 +263,32 @@ function setTableBody() {
 			Home : homeLink
 		}
 
-		rowContent = getTableRow(row, columnsToExclude, columnLinks, i+1);
-		$('#statTable tbody').append(rowContent);
+		html += getTableRow(row, columnsToExclude, columnLinks, i+1);
 	}
-	$('#statTable tbody').append('</tbody>')
+	document.querySelector("#statTable tbody").innerHTML = html;
 }
 
 function makeTableSortable() {
-	$("#statTable").on("click", "thead tr th", function(e) {
-		let dir = ($(this).hasClass("sort-asc")) ? 1 : 0;
+	const table = document.getElementById("statTable");
+	table.addEventListener("click", event => {
+		const header = event.target.closest("thead th");
+		if (!header || !table.contains(header)) {
+			return;
+		}
 
-		$("#statTable").find("thead tr th").removeClass("sort-asc").removeClass("sort-desc");
-		$("#statTable").find("thead tr th").css("background-color", "#00274c" );
-		$("#statTable").find("thead tr th").css("color", "white" );
+		const dir = header.classList.contains("sort-asc") ? 1 : 0;
+		table.querySelectorAll("thead th").forEach(tableHeader => {
+			tableHeader.classList.remove("sort-asc", "sort-desc");
+			tableHeader.style.backgroundColor = "#00274c";
+			tableHeader.style.color = "white";
+		});
 
-	    sortByKey(json, this.textContent, dir)
-	   	setTableBody();
+		sortByKey(json, header.textContent, dir);
+		setTableBody();
 
-	    if(dir == 1) {
-	    	$(this).addClass("sort-desc");
-	    } else {
-	    	$(this).addClass("sort-asc");
-	    }
-	    $(this).css("background-color","#ffcb05"); // maize
-	    $(this).css("color", "#00274c"); // blue
+		header.classList.add(dir === 1 ? "sort-desc" : "sort-asc");
+		header.style.backgroundColor = "#ffcb05";
+		header.style.color = "#00274c";
 	});
 }
 
@@ -335,8 +336,6 @@ function changeYear(selectedYear) {
 }
 
 </script>
-
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 
 <script type="text/javascript" th:src="@{/js/navbar.js}"></script>
 <script type="text/javascript" th:src="@{/js/table.js}"></script>

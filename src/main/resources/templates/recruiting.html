@@ -222,9 +222,9 @@ let sortOrder = /*[[${sortOrder}]]*/ null;
 let teamId = /*[[${teamId}]]*/ null;
 let teamName;
 
-function setData() {
+function setData(data) {
 
-	let json = JSON.parse(recruiting);
+	let json = data === undefined ? JSON.parse(recruiting) : data;
 	let html = "<table id='dataTable'>";
 	let columnsToExclude;
 	let columnLinks;
@@ -258,18 +258,19 @@ function setData() {
 	html += "</tbody></table>";
 	document.getElementById("dataDiv").innerHTML = html;
 
-	// LOAD EVENT HANDLERS FOR TABLE COLUMNS IN DYNAMIC TABLE "#dataTable"
+	const table = document.getElementById("dataTable");
+	table.addEventListener("click", event => {
+		const headerLink = event.target.closest("th a");
+		if (!headerLink || !table.contains(headerLink)) {
+			return;
+		}
 
-	// THIS WORKS without performance degradation.
-	// Solution is to use $(#dataTable).on() instead of $(document).on()
-	$("#dataTable").on("click", "th a", function(e) {
-		//TODO - this seems wrong
-		// stringify json so that setData() { JSON.parse(json) } will work.
-	    recruiting = JSON.stringify(sortByKey(json, this.id));
-	    setData();
-	    // color selected column header and text
-	    document.getElementById(this.id).parentElement.style.background = "#ffcb05";  //maize
-	    document.getElementById(this.id).style.color = "#00274c";	//blue
+		const column = headerLink.id;
+		setData(sortByKey(json, column));
+
+		const sortedHeaderLink = document.getElementById(column);
+		sortedHeaderLink.parentElement.style.background = "#ffcb05";
+		sortedHeaderLink.style.color = "#00274c";
 	});
 
 }
@@ -324,8 +325,6 @@ function setSelectorOptions() {
 
 
 </script>
-
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 
 <script type="text/javascript" th:src="@{/js/navbar.js}"></script>
 <script type="text/javascript" th:src="@{/js/table.js}"></script>

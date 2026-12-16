@@ -296,8 +296,17 @@ table tr:hover {
 }
 
 img {
+	height: 10px;
+	width: 10px;
 	vertical-align: middle;
 	padding-right: 5px;
+}
+
+.drive-toggle-icon {
+	height: 10px;
+	width: 10px;
+	margin-right: 10px;
+	padding-right: 0;
 }
 
 /* ---- Drives / plays ---- */
@@ -514,8 +523,8 @@ function setAllPlaysTable() {
 function setDrivesAndPlaysTable(selectedTeam) {
 
 	const drivesAndPlays = /*[[${drivesAndPlays}]]*/ null;
-	const plus = '<a href="#"><img src="/images/plus.png" height="10" width="10"/></a>';
-	const minus = '<a href="#"><img src="/images/minus.png" height="10" width="10"/></a>';
+	const plus = '<a href="#"><img class="drive-toggle-icon" src="/images/plus.png"/></a>';
+	const minus = '<a href="#"><img class="drive-toggle-icon" src="/images/minus.png"/></a>';
 	let json = JSON.parse(drivesAndPlays);
 	let drivePlayMap = new Map();
 	let html = "<table id='drivesAndPlaysTable'>";
@@ -545,26 +554,34 @@ function setDrivesAndPlaysTable(selectedTeam) {
 	html += "</table>";
 	document.getElementById("allDrivesDiv").innerHTML = html;
 
-	//event handler for expand/collapse rows
-	$("#drivesAndPlaysTable").on("click", "img", function(e) {
-		e.preventDefault();
-	    $(this).closest("tr").nextUntil(".parent").toggleClass("child");
+	const table = document.getElementById("drivesAndPlaysTable");
+	table.addEventListener("click", event => {
+		const image = event.target.closest("img");
+		if (!image || !table.contains(image)) {
+			return;
+		}
 
-	    let src = $(this).attr('src');
-	    let newsrc = (src == '/images/plus.png') ? '/images/minus.png' : '/images/plus.png';
-	    $(this).attr('src', newsrc );
+		event.preventDefault();
+		const parentRow = image.closest("tr");
+		let row = parentRow.nextElementSibling;
+		while (row && !row.classList.contains("parent")) {
+			row.classList.toggle("child");
+			row = row.nextElementSibling;
+		}
+
+		const isExpanded = image.getAttribute("src") === "/images/plus.png";
+		image.setAttribute("src", isExpanded ? "/images/minus.png" : "/images/plus.png");
 	});
 }
 
 function setDrivesAndPlaysTeamSelectors() {
-	if($("#driveTeamSelector opton").length == 3) {
+	const selector = document.getElementById("driveTeamSelector");
+	if (selector.querySelectorAll("option").length === 3) {
 		return;
 	}
 
-	let optionsAsString = `<option value='${visitorTeamAbbr}'>${visitorTeamName}</option>`;
-	$("#driveTeamSelector").append( optionsAsString );
-	optionsAsString = `<option value='${homeTeamAbbr}'>${homeTeamName}</option>`;
-	$("#driveTeamSelector").append( optionsAsString );
+	selector.add(new Option(visitorTeamName, visitorTeamAbbr));
+	selector.add(new Option(homeTeamName, homeTeamAbbr));
 }
 
 function setBannerAndTitle() {
@@ -714,8 +731,6 @@ function tabClick(tab) {
 document.getElementById("playersTab").click();
 
 </script>
-
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 
 <script type="text/javascript" th:src="@{/js/navbar.js}"></script>
 <script type="text/javascript" th:src="@{/js/table.js}"></script>
