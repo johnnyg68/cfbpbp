@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.ColumnMapRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -15,11 +14,14 @@ import com.jmg.spring.cfbpbp.sql.SqlFileReader;
 @Repository
 public class PlayerRepository {
 
-	@Autowired
-	private JdbcTemplate jdbcTemplate;
+	private final JdbcTemplate jdbcTemplate;
 
 	ColumnMapRowMapper mapper = new ColumnMapRowMapper();
 	ObjectMapper om = new ObjectMapper();
+
+	PlayerRepository(JdbcTemplate jdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+	}
 	// List<Map<String, Object>> result; // safeguard against race condition. make
 	// this a local variable instead of a class variable
 

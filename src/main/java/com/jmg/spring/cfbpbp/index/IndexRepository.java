@@ -1,12 +1,9 @@
 package com.jmg.spring.cfbpbp.index;
 
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jdbc.core.ColumnMapRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -16,22 +13,26 @@ import com.jmg.spring.cfbpbp.sql.SqlFileReader;
 
 @Repository
 public class IndexRepository {
-	@Autowired
-	private NamedParameterJdbcTemplate jdbcTemplate;
+	private final NamedParameterJdbcTemplate jdbcTemplate;
 	ObjectMapper om = new ObjectMapper();
+
+	IndexRepository(NamedParameterJdbcTemplate jdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+	}
 
 	String getTeamsBySpRanking() throws IOException {
 		String sqlFile = "national/national_ranking_sp_lite.sql";
 		return resultAsJson(sqlFile);
 	}
-	
-	// use updated national/national_ranking_sp_lite.sql 
-	// always returns the most recent year of SP+ rankings, i.e. no parameter for year is needed.
+
+	// use updated national/national_ranking_sp_lite.sql
+	// always returns the most recent year of SP+ rankings, i.e. no parameter for
+	// year is needed.
 	private String resultAsJson(String sqlFile) throws IOException {
 		String sql = SqlFileReader.getSqlFromFile(sqlFile);
-	    List<Map<String, Object>> result = jdbcTemplate.queryForList(sql, new MapSqlParameterSource());       
-	    String json = om.writeValueAsString(result);
-		
+		List<Map<String, Object>> result = jdbcTemplate.queryForList(sql, new MapSqlParameterSource());
+		String json = om.writeValueAsString(result);
+
 		return json;
 	}
 }

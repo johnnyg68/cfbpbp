@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.ColumnMapRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -21,8 +20,7 @@ import com.jmg.spring.cfbpbp.sql.SqlFileReader;
 @Repository
 public class TeamRepository {
 
-	@Autowired
-	private NamedParameterJdbcTemplate jdbcTemplate;
+	private final NamedParameterJdbcTemplate jdbcTemplate;
 
 	ColumnMapRowMapper mapper = new ColumnMapRowMapper();
 	// List<Map<String, Object>> result;
@@ -33,6 +31,10 @@ public class TeamRepository {
 	MapSqlParameterSource sqlParams = new MapSqlParameterSource();
 
 	private boolean debug = false;
+
+	TeamRepository(NamedParameterJdbcTemplate jdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+	}
 
 	// ALL TEAMS BY CONFERENCE
 
@@ -47,7 +49,7 @@ public class TeamRepository {
 	public String getTeamMetaData(String teamId) throws IOException {
 		String sqlFile = "team/team_metadata.sql";
 		return resultAsJson(sqlFile, teamId);
-	} 
+	}
 
 	// PLAYER STATS
 
@@ -172,7 +174,6 @@ public class TeamRepository {
 		String sqlFile = "team/team_total_turnover_margin.sql";
 		return resultAsJson(sqlFile, teamId, year);
 	}
-	
 
 	public String getSpTeamRankings(String teamId, String year) throws IOException {
 		String sqlFile = "team/team_sp_rankings.sql";
@@ -306,6 +307,5 @@ public class TeamRepository {
 
 		return om.writeValueAsString(result);
 	}
-
 
 }

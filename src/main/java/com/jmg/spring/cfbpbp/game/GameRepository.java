@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.ColumnMapRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -19,10 +18,8 @@ import com.jmg.spring.cfbpbp.sql.SqlFileReader;
 
 @Repository
 public class GameRepository {
-	@Autowired
-	private JdbcTemplate jdbcTemplate;
-	@Autowired
-	private NamedParameterJdbcTemplate namedJdbcTemplate;
+	private final JdbcTemplate jdbcTemplate;
+	private final NamedParameterJdbcTemplate namedJdbcTemplate;
 
 	ColumnMapRowMapper mapper = new ColumnMapRowMapper();
 	ObjectMapper om = new ObjectMapper();
@@ -31,6 +28,11 @@ public class GameRepository {
 
 	List<Map<String, Object>> result;
 	MapSqlParameterSource sqlParams = new MapSqlParameterSource();
+
+	public GameRepository(JdbcTemplate jdbcTemplate, NamedParameterJdbcTemplate namedJdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+		this.namedJdbcTemplate = namedJdbcTemplate;
+	}
 
 	// Get Home and Away Team IDs for a game completed or not
 	// This method should return a Map with only one row
