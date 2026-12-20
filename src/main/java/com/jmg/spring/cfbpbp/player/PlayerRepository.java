@@ -32,6 +32,12 @@ public class PlayerRepository {
 		String json = om.writeValueAsString(result);
 		return json;
 	}
+	
+	// Metadata
+	public String getPlayerMetadata(String playerId) throws IOException {
+		String sqlFile = "player/player_metadata.sql";
+		return resultAsJson(sqlFile, playerId);
+	}
 
 	// Career Stats grouped by year
 	public String getPlayerCareerPassing(String playerId) throws IOException {

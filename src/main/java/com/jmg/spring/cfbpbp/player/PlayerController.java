@@ -8,10 +8,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 @Controller
 @RequestMapping(value = {"/stats/year/{year}/players", "/players/player/{playerid}"})
 public class PlayerController {
 	private final PlayerRepository players;
+	private final ObjectMapper objectMapper = new ObjectMapper();
 	
     public PlayerController(PlayerRepository players) {
     	this.players = players;
@@ -20,6 +24,13 @@ public class PlayerController {
     // Game & Career stats for a given player
     @GetMapping(value = "") 
     public String showCareerStats(@PathVariable("playerid") String playerId, Model model) throws IOException {
+    	
+    	// Metadata
+    	String metadata = players.getPlayerMetadata(playerId);
+    	model.addAttribute("metadata", metadata);
+    	JsonNode metaRoot = objectMapper.readTree(metadata).get(0);
+    	String playerName = metaRoot.get("Name").asText();
+    	model.addAttribute("name", playerName);
     	
     	String passing = players.getPlayerCareerPassing(playerId);
     	String rushing = players.getPlayerCareerRushing(playerId);

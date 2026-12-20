@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>CFB Geek Player</title>
-<meta name="description" content="College Football Data Players">
+<title>"CFB Geek Player " + th:text=${name}</title>
+<meta name="description" th:content="'College football statistical data and recruiting profile for player ' + ${name}">
 <meta name="author" content="John Gilliam">
 <link href="/css/navbar.css" rel="stylesheet">
 
@@ -86,7 +86,7 @@ h1 {
 }
 
 .card h3 {
-	font-size: 18px;
+	font-size: 14px;
 	font-weight: 700;
 	color: var(--brand-navy);
 	margin: 0 0 12px;
@@ -109,7 +109,7 @@ h1 {
 	border-top-left-radius: 10px;
 	border-top-right-radius: 10px;
 	font-family: var(--font);
-	font-size: 14px;
+	font-size: 12px;
 	font-weight: 700;
 	color: #fff;
 	text-decoration: none;
@@ -193,7 +193,7 @@ table tr:hover {
 </style>
 </head>
 
-<body onload="setStats();">
+<body onload="setProfile(); setStats();">
 
 <div class="navbar">
 	<a href="/">CFB GEEK</a>
@@ -206,7 +206,11 @@ table tr:hover {
 
 <main class="container">
 
-	<div id="bannerDiv"></div>
+	<div id="bannerDiv" th:text="${name}"></div>
+	
+	<div class="card" id="profile">
+		<h3>Profile & Recruiting</h3>
+	</div>
 
 	<div class="card" id="passing">
 		<h3>Passing</h3>
@@ -324,7 +328,7 @@ table tr:hover {
 
 <script th:inline="javascript">
 let year;
-let playerName = "";
+const playerName = /*[[${name}]]*/ null;
 let teamId = "";
 
 let playerId = /*[[${playerId}]]*/ null;
@@ -356,6 +360,20 @@ let puntReturnsTotal = /*[[${puntReturnsTotal}]]*/ null;
 let puntingTotal = /*[[${puntingTotal}]]*/ null;
 let kickingTotal = /*[[${kickingTotal}]]*/ null;
 
+function setProfile() {
+	let metadata = /*[[${metadata}]]*/ null;
+	let html = "<table class='bordered'>";
+	let json = JSON.parse(metadata);
+	
+	html += "<h3>Profile & Recruiting</h3>";
+	html += getTableHeader(json[0]);
+	
+	html += getTableRow(json[0]);
+	
+	html +="</table>";
+	document.getElementById("profile").innerHTML = html;
+}
+
 function setStats() {
  	setYearsTable(passing, "passing", "passingYearsData", passingTotal);
 	setYearsTable(rushing, "rushing", "rushingYearsData", rushingTotal);
@@ -375,9 +393,9 @@ function setStats() {
 	setGamesTable(puntingGames, "punting", "puntingGamesData");
 	setGamesTable(kickingGames, "kicking", "kickingGamesData");
 
- 	let html = `<img src='https://a.espncdn.com/i/teamlogos/ncaa/500/${teamId}.png' height='50' width='50'><h1>${playerName}</h1>`;
+ 	let html = `<h1>${playerName}</h1><br><img src='https://a.espncdn.com/i/teamlogos/ncaa/500/${teamId}.png' height='50' width='50'>`;
 	document.getElementById("bannerDiv").innerHTML = html;
-	document.title = "Player - " + playerName;
+	document.title = "CFB Geek - Player - " + playerName;
 }
 
 function setYearsTable(stats, divParent, divName, totalRow) {
