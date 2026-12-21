@@ -27,8 +27,6 @@ public class PlayerController {
 
 		// Metadata
 		String metadata = players.getPlayerMetadata(playerId);
-		System.out.println("metadata=" + metadata);
-
 		if (metadata == null || metadata.isBlank()) {
 			model.addAttribute("metadata", "");
 			model.addAttribute("name", "");
@@ -106,7 +104,6 @@ public class PlayerController {
 		model.addAttribute("kickingTotal", kickingTotal);
 
 		return "player";
-
 	}
 
 	// National Year stats relative to all other players in FBS
