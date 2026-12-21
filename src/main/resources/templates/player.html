@@ -209,7 +209,6 @@ table tr:hover {
 	<div id="bannerDiv" th:text="${name}"></div>
 	
 	<div class="card" id="profile">
-		<h3>Profile & Recruiting</h3>
 	</div>
 
 	<div class="card" id="passing">
@@ -328,7 +327,7 @@ table tr:hover {
 
 <script th:inline="javascript">
 let year;
-const playerName = /*[[${name}]]*/ null;
+let playerName = /*[[${name}]]*/ null;
 let teamId = "";
 
 let playerId = /*[[${playerId}]]*/ null;
@@ -361,17 +360,26 @@ let puntingTotal = /*[[${puntingTotal}]]*/ null;
 let kickingTotal = /*[[${kickingTotal}]]*/ null;
 
 function setProfile() {
-	let metadata = /*[[${metadata}]]*/ null;
-	let html = "<table class='bordered'>";
-	let json = JSON.parse(metadata);
-	
-	html += "<h3>Profile & Recruiting</h3>";
-	html += getTableHeader(json[0]);
-	
-	html += getTableRow(json[0]);
-	
-	html +="</table>";
-	document.getElementById("profile").innerHTML = html;
+    const metadata = /*[[${metadata}]]*/ null;
+
+    if (!metadata || metadata.trim() === "") {
+    	//document.getElementById("profile").innerHTML = html;
+        return;
+    }
+   
+    const json = JSON.parse(metadata);
+
+    if (!Array.isArray(json) || json.length === 0) {
+        return;
+    }
+
+    let html = "<h3>Profile & Recruiting</h3>";
+    html += "<table class='bordered'>";
+    html += getTableHeader(json[0]);
+    html += getTableRow(json[0]);
+    html += "</table>";
+
+    document.getElementById("profile").innerHTML = html;
 }
 
 function setStats() {

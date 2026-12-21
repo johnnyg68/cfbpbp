@@ -27,11 +27,25 @@ public class PlayerController {
     	
     	// Metadata
     	String metadata = players.getPlayerMetadata(playerId);
-    	model.addAttribute("metadata", metadata);
-    	JsonNode metaRoot = objectMapper.readTree(metadata).get(0);
-    	String playerName = metaRoot.get("Name").asText();
-    	model.addAttribute("name", playerName);
-    	
+    	System.out.println("metadata=" + metadata);
+
+    	if (metadata == null || metadata.isBlank()) {
+    		model.addAttribute("metadata", "");
+    		model.addAttribute("name", "");
+    	} else {
+    		JsonNode rootNode = objectMapper.readTree(metadata);
+
+    		if (rootNode != null && rootNode.isArray() && !rootNode.isEmpty()) {
+    			JsonNode metaRoot = rootNode.get(0);
+    			model.addAttribute("metadata", metadata);
+    			model.addAttribute("name", metaRoot.path("Name").asText(""));
+    		} else {
+    			// Handles metadata="[]" cleanly
+    			model.addAttribute("metadata", "");
+    			model.addAttribute("name", "");
+    		}
+    	}
+   	
     	String passing = players.getPlayerCareerPassing(playerId);
     	String rushing = players.getPlayerCareerRushing(playerId);
     	String receiving = players.getPlayerCareerReceiving(playerId);    	
