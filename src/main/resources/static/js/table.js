@@ -2,7 +2,7 @@
 function getTableHeader(row, columnsToExclude, sortColumns) {
 	if (typeof columnsToExclude === 'undefined' || columnsToExclude == "") { columnsToExclude = []; }
 	
-	var html = "<tr>";
+	let html = "<tr>";
 	for(col in row) {
 		if(!columnsToExclude.includes(col)) {
 			html += "<th>" + col + "</th>";
@@ -15,7 +15,7 @@ function getTableHeader(row, columnsToExclude, sortColumns) {
 function getDivHeader(row, columnsToExclude, sortColumns) {
 	if (typeof columnsToExclude === 'undefined' || columnsToExclude == "") { columnsToExclude = []; }
 	
-	var html = "<div class='divTableRow'>";
+	let html = "<div class='divTableRow'>";
 	for(col in row) {
 		if(!columnsToExclude.includes(col)) {
 			html += "<div class='divTableCell'>" + col + "</div>";
@@ -28,7 +28,7 @@ function getDivHeader(row, columnsToExclude, sortColumns) {
 function getTableHeaderScoringPlays(row, home, visitor) {
 	if (typeof columnsToExclude === 'undefined' || columnsToExclude == "") { columnsToExclude = []; } 
 	 
-	var html = "<tr>";
+	let html = "<tr>";
 	for(col in row) {
 		value = col;
 		
@@ -51,10 +51,10 @@ function getTableHeaderSortable(row, columnsToExclude) {
 	if (typeof columnsToExclude === 'undefined' || columnsToExclude == "") { columnsToExclude = []; }
 	
 	//var html = "<tr>";  added thead tag
-	var html = "<thead><tr>";
+	let html = "<thead><tr>";
 	for(col in row) {
 		if(!columnsToExclude.includes(col)) {
-			var link = `<a href="#sortBy=${col}" id="${col}">${col}</a>`;
+			let link = `<a href="#sortBy=${col}" id="${col}">${col}</a>`;
 			html += "<th>" + link + "</th>";
 		}
 	}
@@ -68,7 +68,7 @@ function getTableHeaderSortable(row, columnsToExclude) {
 function getTableHeaderSortableExt(row, columnsToExclude) {
 	if (typeof columnsToExclude === 'undefined' || columnsToExclude == "") { columnsToExclude = []; }
 	
-	var html = "<tr>";
+	let html = "<tr>";
 	for(col in row) {
 		if(!columnsToExclude.includes(col)) {
 			html += `<th>${col}</th>`;
@@ -82,8 +82,8 @@ function getTableRow(row, columnsToExclude, linkColumns, rowNum) {
 	if (typeof columnsToExclude === 'undefined' || columnsToExclude == "") { columnsToExclude = []; }
 	if (typeof linkColumns === 'undefined' || linkColumns == "") { linkColumns = []; }
 	
-	var html = "<tr>";
-	for(var col in row) {
+	let html = "<tr>";
+	for(let col in row) {
 		if(!columnsToExclude.includes(col)) {
 			if(col in linkColumns) {
 				html += "<td>" + linkColumns[col] + "</td>";
@@ -102,7 +102,7 @@ function getTableRow(row, columnsToExclude, linkColumns, rowNum) {
 }
 
 function isValidData(data) {
-	var result = 0;
+	const result = 0;
 	if(data === null) {return result;}	
 	if(data === undefined || data.length == 0) {return result;}	
 	if(data == "[]") {return result;}
@@ -112,7 +112,7 @@ function isValidData(data) {
 
 // used by team.html only.  NOT used by boxcore.html
 function setTeamPlayerStatTable(stats, teamName, heading, divName) {
-	var noData = "<h3>" + teamName + " " + heading + "</h3>";
+	let noData = "<h3>" + teamName + " " + heading + "</h3>";
 	noData += "<p>No data available</p>";
 
 	if(isValidData(stats) == 0) {
@@ -120,18 +120,18 @@ function setTeamPlayerStatTable(stats, teamName, heading, divName) {
 		return;
 	}
 
-	var json = JSON.parse(stats);
+	let json = JSON.parse(stats);
 	
-	var html = "<h3>" + teamName + " " + heading + "</h3>";
+	let html = "<h3>" + teamName + " " + heading + "</h3>";
 	html += "<table>";
 	
 	//add header
-	var columnsToExclude = ["PlayerId", "teamid", "TeamId"];
+	const columnsToExclude = ["PlayerId", "teamid", "TeamId"];
 	html += getTableHeader(json[0], columnsToExclude);
 	
 	//add rows
 	for(i=0; i<json.length; i++) {
-		var linkColumns = {Name : "<a href='/players/player/" + json[i].PlayerId + "'>" + json[i].Name + "</a>" };
+		let linkColumns = {Name : "<a href='/players/player/" + json[i].PlayerId + "'>" + json[i].Name + "</a>" };
 		html += getTableRow(json[i], columnsToExclude, linkColumns);
 	}
 	html += "</table>";	

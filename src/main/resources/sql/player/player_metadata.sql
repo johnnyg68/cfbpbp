@@ -1,7 +1,7 @@
 SELECT distinct 
     r.name as Name, 
-    r.`year` as Year, 
-    team.name as "Commited To",
+    r.`year` as Class, 
+    team.name as "Committed To",
     position as Pos, 
     r.height as Height,
     r.weight as Weight,
