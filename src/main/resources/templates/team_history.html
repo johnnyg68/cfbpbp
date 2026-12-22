@@ -419,17 +419,18 @@ function setBowlsTable() {
 	//add row data
 	for(let i=0; i<json.length; i++) {
 		let row = json[i];
-		let yearLink = `<a href='/teams/team/${teamId}/year/${row.Year}'>${row.Year}</a>`;
+		//let yearLink = `<a href='/teams/team/${teamId}/year/${row.Year}'>${row.Year}</a>`;
+		let dateLink = `<a href='/games/game/${row.GameId}/boxscore'>${row.Year}</a>`;
 		let teamLink = `<a href='/teams/team/${teamId}/year/${row.Year}'>${row.Team}</a>`;
 		let opponentId = teamId == row.HomeTeamId ? row.AwayTeamId : row.HomeTeamId;
 		let opponentLink = `<a href='/teams/team/${opponentId}/year/${row.Year}'>${row.Opponent}</a>`;
-		let resultLink = `<a href='/games/game/${row.GameId}/boxscore'>${row.Result}</a>`;
+		//let resultLink = `<a href='/games/game/${row.GameId}/boxscore'>${row.Result}</a>`;
 
 		let columnLinks = {
-			Year : yearLink,
+			Year : dateLink,
 			Team : teamLink,
 			Opponent : opponentLink,
-			Result : resultLink
+			// Result : resultLink
 		}
 
 		html += getTableRow(row, columnsToExclude, columnLinks);
