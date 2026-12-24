@@ -27,6 +27,7 @@ public class PlayerController {
 
 		// Metadata
 		String metadata = players.getPlayerMetadata(playerId);
+		
 		if (metadata == null || metadata.isBlank()) {
 			model.addAttribute("metadata", "");
 			model.addAttribute("name", "");

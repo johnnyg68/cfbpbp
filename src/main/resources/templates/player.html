@@ -185,17 +185,17 @@ table tr:hover {
 	background-color: #eef2f7;
 }
 
-#profile tr,
+#recruiting tr,
 #profile tr:hover {
 	background-color: #fff;
 }
 
-#profile .star-filled {
+#recruiting .star-filled {
 	color: #d99a00;
 	font-size: 18px;
 }
 
-#profile .star-empty {
+#recruiting .star-empty {
 	color: #8a94a2;
 	font-size: 18px;
 }
@@ -208,7 +208,7 @@ table tr:hover {
 </style>
 </head>
 
-<body onload="setProfile(); setStats();">
+<body onload="setRecruiting(); setStats();">
 
 <div class="navbar">
 	<a href="/">CFB GEEK</a>
@@ -223,7 +223,7 @@ table tr:hover {
 
 	<div id="bannerDiv" th:text="${name}"></div>
 	
-	<div class="card" id="profile">
+	<div class="card" id="recruiting">
 	</div>
 
 	<div class="card" id="passing">
@@ -374,7 +374,7 @@ let puntReturnsTotal = /*[[${puntReturnsTotal}]]*/ null;
 let puntingTotal = /*[[${puntingTotal}]]*/ null;
 let kickingTotal = /*[[${kickingTotal}]]*/ null;
 
-function setProfile() {
+function setRecruiting() {
     const metadata = /*[[${metadata}]]*/ null;
 
     if (!metadata || metadata.trim() === "") {
@@ -388,20 +388,20 @@ function setProfile() {
         return;
     }
 
-    let html = "<h3>Profile & Recruiting</h3>";
+    let html = "<h3>Recruiting</h3>";
     html += "<table class='bordered'>";
     html += getTableHeader(json[0]);
-    const profile = { ...json[0] };
-    const stars = Number(profile.Stars);
+    const recruiting = { ...json[0] };
+    const stars = Number(recruiting.Stars);
     const solidStars = Number.isFinite(stars) ? Math.min(5, Math.max(0, Math.round(stars))) : 0;
-    profile.Stars = `<span aria-label="${solidStars} out of 5 stars">`
+    recruiting.Stars = `<span aria-label="${solidStars} out of 5 stars">`
         + "<span class='star-filled'>" + "★".repeat(solidStars) + "</span>"
         + "<span class='star-empty'>" + "☆".repeat(5 - solidStars) + "</span>"
         + "</span>";
-    html += getTableRow(profile);
+    html += getTableRow(recruiting);
     html += "</table>";
 
-    document.getElementById("profile").innerHTML = html;
+    document.getElementById("recruiting").innerHTML = html;
 }
 
 function setStats() {
@@ -450,9 +450,9 @@ function setYearsTable(stats, divParent, divName, totalRow) {
 		let row = json[i];
 
 		let temp = `/teams/team/${row.TeamId}/year/${row.Year}`;
-		let link = `<a href="${temp}">${row.Team}</a>`;
+		let link = `<a href="${temp}">${row.Year}</a>`;
 		const linkColumns = {
-			Team : link
+			Year : link
 		}
 
 		if(year === undefined) {
