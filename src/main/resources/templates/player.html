@@ -391,11 +391,13 @@ function setRecruiting() {
     let html = "<h3>Recruiting</h3>";
     html += "<table class='bordered'>";
     html += getTableHeader(json[0]);
+    
     const recruiting = { ...json[0] };
     
     const feet = Math.floor(recruiting.Height / 12);
     const inches = Number((recruiting.Height % 12).toFixed(1));
     recruiting.Height = `${feet}' ${inches}"`;
+    
     const stars = Number(recruiting.Stars);
     const solidStars = Number.isFinite(stars) ? Math.min(5, Math.max(0, Math.round(stars))) : 0;
     recruiting.Stars = `<span aria-label="${solidStars} out of 5 stars">`
