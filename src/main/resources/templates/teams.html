@@ -166,11 +166,11 @@ a:hover {
 let year = "";
 
 function jsonToTable() {
-	year = getMaxYear();
+	const year = getMaxYear();
 
-	let json = /*[[${dataJson}]]*/ null;
-	let jsonParsed = JSON.parse(json);
-	let jsonMap = jsonToMap(jsonParsed);
+	const json = /*[[${dataJson}]]*/ null;
+	const jsonParsed = JSON.parse(json);
+	const jsonMap = jsonToMap(jsonParsed);
 	let html = "";
 
 	for (let [conference, teams] of jsonMap.entries()) {
