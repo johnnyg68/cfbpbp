@@ -390,7 +390,8 @@ function setRecruiting() {
 
     let html = "<h3>Recruiting</h3>";
     html += "<table class='bordered'>";
-    html += getTableHeader(json[0]);
+    const columnsToExclude = ["Name"];
+    html += getTableHeader(json[0], columnsToExclude);
     
     const recruiting = { ...json[0] };
     
@@ -404,7 +405,7 @@ function setRecruiting() {
         + "<span class='star-filled'>" + "★".repeat(solidStars) + "</span>"
         + "<span class='star-empty'>" + "☆".repeat(5 - solidStars) + "</span>"
         + "</span>";
-    html += getTableRow(recruiting);
+    html += getTableRow(recruiting, columnsToExclude);
     html += "</table>";
 
     document.getElementById("recruiting").innerHTML = html;
